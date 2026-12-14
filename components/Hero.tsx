@@ -2,6 +2,7 @@ import { ArrowRight, MapPin, Truck } from "lucide-react";
 import LorryScene from "./LorryScene";
 import { WheatSprig } from "./Icons";
 import { site } from "@/lib/site";
+import { products } from "@/lib/products";
 
 const stats = [
   { value: "7", label: "flour products" },
@@ -9,18 +10,11 @@ const stats = [
   { value: "Prima", label: "milled in Sri Lanka" },
 ];
 
-const ticker = [
-  "Bread and buns",
-  "Godamba roti",
-  "Kottu",
-  "String hoppers",
-  "Butter cake",
-  "Rulang aluwa",
-  "Paratha",
-  "Tea buns",
-  "Short eats",
-  "Cupcakes",
-];
+const ticker = products.map((p) => ({
+  name: p.name,
+  sizes: p.sizes.map((s) => `${s} kg`).join(" / "),
+  color: p.color,
+}));
 
 export default function Hero() {
   return (
@@ -97,11 +91,19 @@ export default function Hero() {
 
       <div className="relative border-y border-cream/10 bg-bark-deep/60 py-4">
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
-          {[...ticker, ...ticker].map((t, i) => (
-            <span key={i} className="flex items-center gap-10 text-sm font-semibold uppercase tracking-[0.2em] text-cream/60">
-              {t}
+          {[...ticker, ...ticker, ...ticker, ...ticker].map((t, i) => (
+            <a
+              key={i}
+              href="#products"
+              className="group flex items-center gap-10 text-sm font-semibold uppercase tracking-[0.2em] text-cream/70"
+            >
+              <span className="flex items-center gap-3">
+                <span className="h-3 w-3 rounded-sm ring-2 ring-cream/20" style={{ background: t.color }} />
+                <span className="font-extrabold text-cream transition-colors group-hover:text-gold">{t.name}</span>
+                <span className="text-xs text-gold-soft/80">{t.sizes}</span>
+              </span>
               <WheatSprig className="h-4 w-3 text-gold" />
-            </span>
+            </a>
           ))}
         </div>
       </div>

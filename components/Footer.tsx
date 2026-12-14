@@ -45,7 +45,10 @@ export default function Footer() {
         </div>
         <div className="mt-12 flex flex-col justify-between gap-3 border-t border-cream/10 pt-6 text-sm text-cream/55 sm:flex-row">
           <p>© {new Date().getFullYear()} Thuruli Distributors. Prima flour distributor, Sri Lanka.</p>
-          <p>Prima is a trademark of the Prima Group. Product names belong to their owner.</p>
+          <p>
+            Developed by{" "}
+            <span className="font-bold text-gold">G Labs IT Solutions</span>
+          </p>
         </div>
       </div>
     </footer>

@@ -9,7 +9,9 @@ export const site = {
   hours: "Mon - Sat, 7.00 am - 6.00 pm",
 };
 
-const mapQuery = encodeURIComponent(`${site.address}, Sri Lanka`);
+// Exact store location: 6°41'13.0"N 80°04'32.7"E
+export const storeCoords = { lat: 6.686944, lng: 80.07575 };
+const mapQuery = `${storeCoords.lat},${storeCoords.lng}`;
 
 export const maps = {
   embed: `https://maps.google.com/maps?q=${mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`,
