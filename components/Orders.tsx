@@ -274,7 +274,7 @@ export default function Orders() {
                   </button>
                 </div>
                 <p className="pt-1 text-xs leading-relaxed text-cream/60">
-                  If a button does not open your app, copy the message and send it to {site.phone} or {site.email}.
+                  If a button does not open your app, copy the message and send it on WhatsApp to {site.whatsappDisplay}, call {site.mobile} or email {site.email}.
                 </p>
               </div>
             </div>

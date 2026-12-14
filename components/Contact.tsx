@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Clock, ExternalLink, Mail, MapPin, Navigation, Phone, Send } from "lucide-react";
+import { Clock, ExternalLink, Globe, Mail, MapPin, Navigation, Phone, Send, Smartphone } from "lucide-react";
 import Reveal from "./Reveal";
 import { WhatsAppIcon } from "./Icons";
 import { maps, site } from "@/lib/site";
 
 const cards = [
   { icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
-  { icon: WhatsAppIcon, label: "WhatsApp", value: site.phone, href: `https://wa.me/${site.whatsapp}` },
+  { icon: Smartphone, label: "Mobile - orders and price lists", value: site.mobile, href: site.mobileHref },
+  { icon: WhatsAppIcon, label: "WhatsApp", value: site.whatsappDisplay, href: `https://wa.me/${site.whatsapp}` },
   { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { icon: Globe, label: "Website", value: site.website, href: site.websiteHref },
   { icon: Clock, label: "Office hours", value: site.hours },
 ];
 
@@ -51,9 +53,9 @@ export default function Contact() {
                 </span>
                 <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-gold">Find our store</p>
                 <address className="mt-2 text-2xl font-extrabold not-italic leading-snug">
-                  385 Thalgahawila Rd,
+                  385 Thalgahawila Road,
                   <br />
-                  Ballapitiya, Horana
+                  Bellapitiya, Horana
                 </address>
                 <p className="mt-2 text-cream/70">{site.addressLine2}</p>
                 <p className="mt-4 inline-flex items-center gap-2 text-sm text-cream/80">

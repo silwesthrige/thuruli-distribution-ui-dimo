@@ -1,4 +1,5 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Globe, Mail, MapPin, Phone, Smartphone } from "lucide-react";
+import { WhatsAppIcon } from "./Icons";
 import Logo from "./Logo";
 import { navLinks, site } from "@/lib/site";
 
@@ -37,8 +38,20 @@ export default function Footer() {
                 <a href={site.phoneHref} className="hover:text-gold">{site.phone}</a>
               </li>
               <li className="flex gap-3">
+                <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <a href={site.mobileHref} className="hover:text-gold">{site.mobile}</a>
+              </li>
+              <li className="flex gap-3">
+                <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="hover:text-gold">{site.whatsappDisplay}</a>
+              </li>
+              <li className="flex gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                 <a href={`mailto:${site.email}`} className="hover:text-gold">{site.email}</a>
+              </li>
+              <li className="flex gap-3">
+                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <a href={site.websiteHref} target="_blank" rel="noreferrer" className="hover:text-gold">{site.website}</a>
               </li>
             </ul>
           </div>
